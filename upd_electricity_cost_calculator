@@ -1,0 +1,121 @@
+# Problem Solving December
+#Exercise 1
+#this is the electricity cost estimator
+
+
+#asking for user's input on how many equipment anre going to be inputed in the program, to be able to use it to run the loop
+
+import math as m
+
+
+user_input = int(input("Please Enter The Number Of Equipments Used Today: "))
+
+# these are the lists that collects the users direct information
+names = list()
+power_ratings = list()
+time = list()
+
+#this is those modified versions of those lists
+converted_time_lst = list()
+converted_watts_lst = list()
+
+#this list stores calculated energy
+energies = list()
+
+#this list stores costs of all equipments
+costs = list()
+
+
+
+
+
+#loop to run the same number of times given by the user
+
+for i in range(user_input):
+    name = input(f"Please Enter The Name Of Equipment {i+1}: ")
+    power_rating = int(input(f"Please Enter The Power Rating Of Equipment {i+1} (In Watts): "))
+    hours = int(input(f"Please Enter The Time Used On Equipment {i+1} (In Minutes): "))
+
+    names.append(name)
+    power_ratings.append(power_rating)
+    time.append(hours)
+
+local_tariff = int(input("Please Enter Your Local Tariff In Naira/KWh: "))
+
+#functions that are going to be used throughout the code
+
+#function that convert power from watts to kilowatts
+def watts_to_kilowatts(watts):
+    result = watts / 1000
+    return result
+
+#function that converts time from minutes to hours
+def minutes_to_hours(minutes):
+    result = minutes / 60
+    return result
+
+#function to calculate energy 
+def energy(watt, time):
+    result = watt * time
+    return result
+
+#function to calculate cost
+
+def cost(energy):
+    result = energy * local_tariff
+    return result
+
+
+
+    
+
+def monthly_cost():
+    result = total_daily_cost * 30
+    return result
+
+#loop used to convert watts into kilowatts and minutes into hours
+for i, j in zip (power_ratings, time):
+    converted_watts = watts_to_kilowatts(i)
+    converted_time = minutes_to_hours(j)
+
+    converted_watts_lst.append(converted_watts)
+    converted_time_lst.append(converted_time)
+
+#loop used to calculate energy
+for i, j in zip (converted_watts_lst, converted_time_lst):
+    calc_energy = energy(i, j)
+    energies.append(calc_energy)
+
+#loop to calculate costs
+for i in energies:
+    calc_cost = cost(i)
+    costs.append(calc_cost)
+
+
+#important variable
+total_daily_cost = sum(costs)
+
+def stats():
+    print("This is The Energy Consumed By Each Equipment Today")
+    for i, j in zip (names, energies):
+        print(f"{i}: {j:.2f} kWh")
+
+    print("This Is The Cost Of Each Equipment Today")
+    for i, j in zip (names, costs):
+        print(f"{i}: {j:.2f} Naira")
+
+    print(f"Total Daily Cost Would Be: #{total_daily_cost:.2f}")
+
+    estimated_monthly_cost = monthly_cost()
+    print(f"Estimated Monthly Cost: #{estimated_monthly_cost:.2f}")
+    
+
+
+user_choice = int(input("Will You like To See The Breakdown (if yes, input 1, but if no input 0): "))
+
+if user_choice == 1:
+    stats()
+elif user_choice == 0:
+    quit()
+else :
+    print("Invalid Input")
